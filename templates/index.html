@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFG Parser Workbench</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" defer></script>
+    <script src="/static/js/main.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <div class="title">CFG Parser Workbench</div>
+
+    </header>
+
+    <main class="layout">
+        <section class="column column-input">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Grammar Definition</h3>
+                </div>
+                <div class="card-body">
+                    <textarea id="grammar-input" rows="10" placeholder="E -> T E'
+E' -> + T E' | ε
+T -> F T'
+T' -> * F T' | ε
+F -> ( E ) | id"></textarea>
+                    <label class="inline">
+                        Start Symbol:
+                        <input id="start-symbol" type="text" placeholder="E">
+                    </label>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Parser Configuration</h3>
+                </div>
+                <div class="card-body">
+                    <select id="parser-type">
+                        <option>LL(1)</option>
+                        <option>LR(0)</option>
+                        <option>SLR(1)</option>
+                        <option>CLR(1)</option>
+                        <option>LALR(1)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Input String</h3>
+                </div>
+                <div class="card-body">
+                    <input id="input-string" type="text" placeholder="id + id * id">
+                </div>
+            </div>
+
+            <button id="generate-btn" class="primary-btn">Generate Parser</button>
+            <div id="status" class="status"></div>
+        </section>
+
+        <section class="column column-output">
+            <div class="tabs">
+                <button class="tab active" data-tab="augmented">Augmented Grammar</button>
+                <button class="tab" data-tab="first">FIRST</button>
+                <button class="tab" data-tab="follow">FOLLOW</button>
+                <button class="tab" data-tab="canonical">Canonical Collection</button>
+                <button class="tab" data-tab="action">ACTION Table</button>
+                <button class="tab" data-tab="goto">GOTO Table</button>
+                <button class="tab" data-tab="parse-tree">Parse Tree</button>
+            </div>
+
+            <div class="tab-content active" id="tab-augmented">
+                <ul id="augmented-list" class="list"></ul>
+            </div>
+
+            <div class="tab-content" id="tab-first">
+                <div id="first-table"></div>
+            </div>
+
+            <div class="tab-content" id="tab-follow">
+                <div id="follow-table"></div>
+            </div>
+
+            <div class="tab-content" id="tab-canonical">
+                <div id="canonical-list"></div>
+            </div>
+
+            <div class="tab-content" id="tab-action">
+                <div id="action-table"></div>
+                <div id="conflicts" class="conflicts"></div>
+            </div>
+
+            <div class="tab-content" id="tab-goto">
+                <div id="goto-table"></div>
+            </div>
+
+            <div class="tab-content" id="tab-parse-tree">
+                <div class="parse-tree-container">
+                    <svg id="parse-tree-svg"></svg>
+                </div>
+                <div id="parse-result" class="parse-result"></div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+
